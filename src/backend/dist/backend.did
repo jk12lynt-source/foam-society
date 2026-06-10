@@ -1,0 +1,136 @@
+type VehicleType = 
+ variant {
+   Hatchback;
+   SUV;
+   Sedan;
+   Truck;
+ };
+type UserId = principal;
+type Timestamp = int;
+type TimeSlot = 
+ record {
+   date: text;
+   time: text;
+ };
+type ServicePackage = 
+ variant {
+   FoamFunBasic;
+   FoamFunPremium;
+   FoamFunPro;
+   MonthlyMembership;
+ };
+type RevenueStats = 
+ record {
+   activeMemberships: nat;
+   averageOrderValue: nat;
+   bookingsThisMonth: nat;
+   totalRevenue: nat;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: BookingId;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type MembershipPlan = 
+ variant {
+   Basic;
+   Premium;
+   Pro;
+ };
+type Membership = 
+ record {
+   customerId: UserId;
+   plan: MembershipPlan;
+   remainingWashes: nat;
+   renewalDate: Timestamp;
+   rewardPoints: nat;
+   startDate: Timestamp;
+ };
+type Customer = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   id: UserId;
+   membership: opt MembershipPlan;
+   name: text;
+   phone: text;
+   totalBookings: nat;
+ };
+type CreateCouponRequest = 
+ record {
+   code: text;
+   discountPercent: nat;
+   expiryDate: Timestamp;
+   maxUsage: nat;
+ };
+type CreateBookingRequest = 
+ record {
+   address: text;
+   couponCode: opt text;
+   package: ServicePackage;
+   slot: TimeSlot;
+   vehicleType: VehicleType;
+ };
+type Coupon = 
+ record {
+   code: text;
+   discountPercent: nat;
+   expiryDate: Timestamp;
+   isActive: bool;
+   maxUsage: nat;
+   usageCount: nat;
+ };
+type BookingStatus = 
+ variant {
+   Cancelled;
+   Completed;
+   Confirmed;
+   InProgress;
+   Pending;
+ };
+type BookingId = nat;
+type Booking = 
+ record {
+   address: text;
+   couponCode: opt text;
+   createdAt: Timestamp;
+   customerId: UserId;
+   id: BookingId;
+   package: ServicePackage;
+   slot: TimeSlot;
+   status: BookingStatus;
+   totalAmount: nat;
+   vehicleType: VehicleType;
+ };
+service : {
+  applyReferralCode: (code: text) -> (Result_1);
+  createBooking: (req: CreateBookingRequest) -> (Result_3);
+  createCoupon: (req: CreateCouponRequest) -> (Result_2);
+  getAllBookings: () -> (vec Booking) query;
+  getAllCoupons: () -> (vec Coupon) query;
+  getAllCustomers: () -> (vec Customer) query;
+  getMyBookings: () -> (vec Booking) query;
+  getMyMembership: () -> (opt Membership) query;
+  getMyReferralCode: () -> (text) query;
+  getRevenueStats: () -> (RevenueStats) query;
+  isAdmin: () -> (bool) query;
+  registerCustomer: (name: text, phone: text, email: text) -> (Result_1);
+  toggleCoupon: (code: text, active: bool) -> (Result_1);
+  updateBookingStatus: (id: BookingId, status: BookingStatus) -> (Result_1);
+  validateCoupon: (code: text) -> (Result) query;
+}

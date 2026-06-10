@@ -1,0 +1,171 @@
+// Version: 4.0.0
+type BookingId__429964979 = Nat;
+type BookingStatus__176464610 =
+  {#Cancelled; #Completed; #Confirmed; #InProgress; #Pending};
+type BookingStatus__866642965 =
+  {#Cancelled; #Completed; #Confirmed; #InProgress; #Pending};
+type Booking__1057793126 =
+  {
+    address : Text;
+    couponCode : ?Text;
+    createdAt : Timestamp__301639476;
+    customerId : UserId__158757552;
+    id : BookingId__429964979;
+    package_ : ServicePackage__624625181;
+    slot : TimeSlot__929332096;
+    status : BookingStatus__866642965;
+    totalAmount : Nat;
+    vehicleType : VehicleType__718874502
+  };
+type Booking__143697544 =
+  {
+    address : Text;
+    couponCode : ?Text;
+    createdAt : Int;
+    customerId : Principal;
+    id : Nat;
+    package_ : Package__742313797;
+    slot : {date : Text; time : Text};
+    status : BookingStatus__176464610;
+    totalAmount : Nat;
+    vehicleType : VehicleType__109588023
+  };
+type Coupon__243002030 =
+  {
+    code : Text;
+    discountPercent : Nat;
+    expiryDate : Timestamp__301639476;
+    isActive : Bool;
+    maxUsage : Nat;
+    usageCount : Nat
+  };
+type Coupon__706022476 =
+  {
+    code : Text;
+    discountPercent : Nat;
+    expiryDate : Int;
+    isActive : Bool;
+    maxUsage : Nat;
+    usageCount : Nat
+  };
+type Customer__225412617 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Text;
+    id : UserId__158757552;
+    membership : ?MembershipPlan__13086033;
+    name : Text;
+    phone : Text;
+    totalBookings : Nat
+  };
+type Customer__872826198 =
+  {
+    createdAt : Int;
+    email : Text;
+    id : Principal;
+    membership : ?MembershipPlan__708264931;
+    name : Text;
+    phone : Text;
+    totalBookings : Nat
+  };
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type MembershipPlan__13086033 = {#Basic; #Premium; #Pro};
+type MembershipPlan__708264931 = {#Basic; #Premium; #Pro};
+type Membership__1064918618 =
+  {
+    customerId : UserId__158757552;
+    plan : MembershipPlan__13086033;
+    remainingWashes : Nat;
+    renewalDate : Timestamp__301639476;
+    rewardPoints : Nat;
+    startDate : Timestamp__301639476
+  };
+type Membership__321304546 =
+  {
+    customerId : Principal;
+    plan : MembershipPlan__708264931;
+    remainingWashes : Nat;
+    renewalDate : Int;
+    rewardPoints : Nat;
+    startDate : Int
+  };
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__202887671 =
+  {
+    var adminPrincipal : Principal;
+    var bookings : Map__222667396<Nat, Booking__143697544>;
+    var coupons : Map__222667396<Text, Coupon__706022476>;
+    var customers : Map__222667396<Principal, Customer__872826198>;
+    var memberships : Map__222667396<Principal, Membership__321304546>;
+    var nextBookingId : {var value : Nat};
+    var referrals : Map__222667396<Text, Referral__830388521>
+  };
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type OldActor__582199237 = {};
+type Package__742313797 =
+  {#FoamFunBasic; #FoamFunPremium; #FoamFunPro; #MonthlyMembership};
+type Referral__830388521 =
+  {
+    bonusWashes : Nat;
+    isRedeemed : Bool;
+    refereeId : ?Principal;
+    referralCode : Text;
+    referrerId : Principal
+  };
+type Referral__954995839 =
+  {
+    bonusWashes : Nat;
+    isRedeemed : Bool;
+    refereeId : ?UserId__158757552;
+    referralCode : Text;
+    referrerId : UserId__158757552
+  };
+type ServicePackage__624625181 =
+  {#FoamFunBasic; #FoamFunPremium; #FoamFunPro; #MonthlyMembership};
+type TimeSlot__929332096 = {date : Text; time : Text};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type VehicleType__109588023 = {#Hatchback; #SUV; #Sedan; #Truck};
+type VehicleType__718874502 = {#Hatchback; #SUV; #Sedan; #Truck};
+{
+  "20250610_000000_Init" : (_old : OldActor__582199237) -> NewActor__202887671
+}
+actor  {
+  stable adminPrincipal : Principal;
+  stable bookings :
+    {
+      var root : Node__1000929467<BookingId__429964979, Booking__1057793126>;
+      var size : Nat__1040412405
+    };
+  stable coupons :
+    {
+      var root : Node__1000929467<Text, Coupon__243002030>;
+      var size : Nat__1040412405
+    };
+  stable customers :
+    {
+      var root : Node__1000929467<Principal, Customer__225412617>;
+      var size : Nat__1040412405
+    };
+  stable memberships :
+    {
+      var root : Node__1000929467<Principal, Membership__1064918618>;
+      var size : Nat__1040412405
+    };
+  stable nextBookingId : {var value : Nat};
+  stable referrals :
+    {
+      var root : Node__1000929467<Text, Referral__954995839>;
+      var size : Nat__1040412405
+    }
+};

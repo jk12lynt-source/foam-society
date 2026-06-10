@@ -1,0 +1,24 @@
+{
+  "overview": "Foam Society is a premium mobile-first car wash booking platform for India's first interactive foam wash experience, serving Chandigarh, Mohali, and Panchkula.",
+  "features": [
+    "Multi-step booking flow with vehicle type, package, date/time, and location selection",
+    "Membership dashboard with active plan, remaining washes, rewards points, and referral code",
+    "Admin panel for managing bookings, customers, coupons, and revenue",
+    "Content gallery with before/after car wash sliders",
+    "WhatsApp confirmation links after booking",
+    "Referral and coupon system with backend validation",
+    "Browser push notification reminders",
+    "Premium glassmorphism design with electric blue neon accents"
+  ],
+  "category": "booking-platform",
+  "tags": [
+    "car-wash",
+    "booking",
+    "membership",
+    "india",
+    "premium",
+    "mobile-first",
+    "admin-panel"
+  ],
+  "last_updated": "2026-06-10T04:58:33.211Z"
+}
